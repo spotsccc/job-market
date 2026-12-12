@@ -29,6 +29,7 @@ import type { VacancyApply, VacancyLanguage } from '../../values.ts';
 import { sqlTextList } from '../columns/sql-text-list.ts';
 import { tsvector } from '../columns/tsvector.ts';
 import { companies } from '../company/company.ts';
+import { occupations } from '../occupation/occupation.ts';
 
 const emptyTextArray = sql`'{}'::text[]`;
 
@@ -50,7 +51,9 @@ export const vacancies = snakeCase.table(
       onDelete: 'set null',
     }),
     title: text().notNull(),
-    occupationId: text().notNull(),
+    occupationId: text()
+      .notNull()
+      .references(() => occupations.id, { onDelete: 'restrict' }),
     suggestedOccupation: text(),
     seniorities: text({ enum: SENIORITIES })
       .array()

@@ -9,6 +9,7 @@ erDiagram
   vacancies ||--o{ vacancy_skills : "навыки"
   skills |o--o{ vacancy_skills : "справочник"
   vacancies |o--o{ vacancies : "дубль"
+  occupations |o--o{ occupations : "родитель"
 
   boards {
     uuid id PK "id доски"

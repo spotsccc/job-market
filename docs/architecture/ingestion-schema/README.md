@@ -205,7 +205,11 @@ Ashby. Доска хранит расписание опроса и курсор
 | `position` **PK** | `smallint` | NOT NULL | | Порядок навыка с 0. |
 | `raw` | `text` | NOT NULL | | Навык словами текста. |
 | `required` | `boolean` | NOT NULL | | `false` — «будет плюсом». |
-| `skill_id` **FK** | `uuid` | NULL | | Навык справочника → `skills.id`; NULL — пока не узнан. |
+| `skill_id` **FK** | `uuid` | NULL | | Навык справочника → `skills.id`, `ON DELETE SET NULL`; NULL — пока не узнан, поэтому удалённый навык снова становится неузнанным. |
+
+| Ограничение | Условие | Смысл |
+| --- | --- | --- |
+| INDEX | `(skill_id) WHERE skill_id IS NOT NULL` | Вакансии с навыком и `SET NULL` при удалении навыка. |
 
 #### Поиск
 
@@ -235,9 +239,9 @@ Ashby. Доска хранит расписание опроса и курсор
 | `position` **PK** | `smallint` | NOT NULL | | Номер места с 0. |
 | `role` | `text` | NOT NULL | | `office` — где офис, `hiring` — откуда можно работать. |
 | `resolution` | `text` | NOT NULL | | `resolved`, `partial` (страна без города), `not_found`, `ambiguous`. |
-| `region_code` **FK** | `text` | NULL | | Регион → `geo_regions.code`. |
-| `country_code` **FK** | `char(2)` | NULL | | Страна; у города — страна города → `geo_countries.code`. |
-| `city_id` **FK** | `integer` | NULL | | Город; `(city_id, country_code)` → `geo_cities (id, country_code)`. |
+| `region_code` **FK** | `text` | NULL | | Регион → `geo_regions.code`, `ON DELETE RESTRICT`. |
+| `country_code` **FK** | `char(2)` | NULL | | Страна; у города — страна города → `geo_countries.code`, `ON DELETE RESTRICT`. |
+| `city_id` **FK** | `integer` | NULL | | Город; `(city_id, country_code)` → `geo_cities (id, country_code)`, `ON DELETE RESTRICT`. |
 | `raw` | `text` | NOT NULL | | Место словами текста: «Berlin (hybrid)». |
 
 | Ограничение | Условие | Смысл |
@@ -246,6 +250,9 @@ Ashby. Доска хранит расписание опроса и курсор
 | CHECK | `city_id IS NULL OR country_code IS NOT NULL` | У города есть страна. |
 | CHECK | `(resolution IN ('not_found', 'ambiguous')) = (ссылок нет)` | У нераспознанного места нет ссылок. |
 | CHECK | `raw <> ''` | Текст места не пустой. |
+| INDEX | `(country_code) WHERE country_code IS NOT NULL`, `(region_code) WHERE region_code IS NOT NULL`, `(city_id) WHERE city_id IS NOT NULL` | Фильтр вакансий по стране, региону и городу и проверка ссылок при удалении из гео-справочника. |
+
+Города и регионы справочника архивируются, а не удаляются, поэтому ссылки на `geo_*` — `RESTRICT`.
 
 ### Справочники
 
@@ -282,6 +289,11 @@ Ashby. Доска хранит расписание опроса и курсор
 | `currency` **PK** | `text` | NOT NULL | | Код ISO 4217. |
 | `usd_rate` | `numeric` | NOT NULL | | Сколько USD за единицу валюты. |
 
+| Ограничение | Условие | Смысл |
+| --- | --- | --- |
+| CHECK | `currency ~ '^[A-Z]{3}$'` | Код ISO 4217. |
+| CHECK | `usd_rate > 0` | Курс положительный. |
+
 #### `occupations`
 
 Узел дерева профессий: домен, направление или конкретная профессия. Корень один — `root`.
@@ -289,11 +301,19 @@ Ashby. Доска хранит расписание опроса и курсор
 | Столбец | Тип | NULL | По умолчанию | Описание |
 | --- | --- | --- | --- | --- |
 | `id` **PK** | `text` | NOT NULL | | Slug узла: `frontend`; CHECK `^[a-z][a-z0-9_]*$`. |
-| `parent_id` **FK** | `text` | NULL | | Родитель → `occupations.id`; NULL только у `root`. |
+| `parent_id` **FK** | `text` | NULL | | Родитель → `occupations.id`, `ON DELETE RESTRICT`: узлы архивируются, а не удаляются. NULL только у `root`. |
 | `name` | `text` | NOT NULL | | Название для карточки. |
 | `description` | `text` | NOT NULL | | Определение узла для модели, часть промпта. |
 | `archived_at` | `timestamptz` | NULL | | Когда узел архивирован. |
 | `created_at`, `updated_at` | `timestamptz` | NOT NULL | `now()` | Время создания и изменения. |
+
+| Ограничение | Условие | Смысл |
+| --- | --- | --- |
+| CHECK | `id ~ '^[a-z][a-z0-9_]*$'` | Slug узла. |
+| CHECK | `(parent_id IS NULL) = (id = 'root')` | Корень один, и это `root`. |
+| INDEX | `(parent_id) WHERE parent_id IS NOT NULL` | Дети узла и проверка ссылки при удалении. |
+
+Узел `root` (`name` и `description` — «отнести некуда») есть в базе всегда: `vacancies.occupation_id` NOT NULL, и без корня вакансию не записать.
 
 #### `geo_*`
 

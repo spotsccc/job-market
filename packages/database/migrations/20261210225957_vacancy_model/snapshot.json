@@ -1,0 +1,1320 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "04f61e4a-b159-4c15-a4d3-da8a427d43e2",
+  "prevIds": [
+    "81c751dd-ec67-4762-97ce-73e29b0b2192"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "currency_rates"
+      ],
+      "writes": [
+        "s|tbl|public.currency_rates",
+        "n|tbl|public.currency_rates",
+        "e|tbl|public.currency_rates",
+        "n|rel|public.currency_rates",
+        "n|type|public.currency_rates",
+        "n|rel|public.currency_rates_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "occupations"
+      ],
+      "writes": [
+        "s|tbl|public.occupations",
+        "n|tbl|public.occupations",
+        "e|tbl|public.occupations",
+        "n|rel|public.occupations",
+        "n|type|public.occupations",
+        "n|rel|public.occupations_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "skills"
+      ],
+      "writes": [
+        "s|tbl|public.skills",
+        "n|tbl|public.skills",
+        "e|tbl|public.skills",
+        "n|rel|public.skills",
+        "n|type|public.skills",
+        "n|rel|public.skills_pkey",
+        "n|rel|public.skills_slug_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "vacancy_locations"
+      ],
+      "writes": [
+        "s|tbl|public.vacancy_locations",
+        "n|tbl|public.vacancy_locations",
+        "e|tbl|public.vacancy_locations",
+        "n|rel|public.vacancy_locations",
+        "n|type|public.vacancy_locations",
+        "n|rel|public.vacancy_locations_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "vacancy_skills"
+      ],
+      "writes": [
+        "s|tbl|public.vacancy_skills",
+        "n|tbl|public.vacancy_skills",
+        "e|tbl|public.vacancy_skills",
+        "n|rel|public.vacancy_skills",
+        "n|type|public.vacancy_skills",
+        "n|rel|public.vacancy_skills_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "occupations",
+        "occupations_parent_id_index"
+      ],
+      "writes": [
+        "s|idx|public.occupations_parent_id_index",
+        "n|idx|public.occupations_parent_id_index",
+        "e|idx|public.occupations_parent_id_index",
+        "n|rel|public.occupations_parent_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.occupations",
+        "n|sch|public",
+        "n|col|public.occupations.parent_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "vacancy_locations",
+        "vacancy_locations_country_code_index"
+      ],
+      "writes": [
+        "s|idx|public.vacancy_locations_country_code_index",
+        "n|idx|public.vacancy_locations_country_code_index",
+        "e|idx|public.vacancy_locations_country_code_index",
+        "n|rel|public.vacancy_locations_country_code_index"
+      ],
+      "reads": [
+        "n|tbl|public.vacancy_locations",
+        "n|sch|public",
+        "n|col|public.vacancy_locations.country_code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "vacancy_locations",
+        "vacancy_locations_region_code_index"
+      ],
+      "writes": [
+        "s|idx|public.vacancy_locations_region_code_index",
+        "n|idx|public.vacancy_locations_region_code_index",
+        "e|idx|public.vacancy_locations_region_code_index",
+        "n|rel|public.vacancy_locations_region_code_index"
+      ],
+      "reads": [
+        "n|tbl|public.vacancy_locations",
+        "n|sch|public",
+        "n|col|public.vacancy_locations.region_code"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "vacancy_locations",
+        "vacancy_locations_city_id_index"
+      ],
+      "writes": [
+        "s|idx|public.vacancy_locations_city_id_index",
+        "n|idx|public.vacancy_locations_city_id_index",
+        "e|idx|public.vacancy_locations_city_id_index",
+        "n|rel|public.vacancy_locations_city_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.vacancy_locations",
+        "n|sch|public",
+        "n|col|public.vacancy_locations.city_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "vacancy_skills",
+        "vacancy_skills_skill_id_index"
+      ],
+      "writes": [
+        "s|idx|public.vacancy_skills_skill_id_index",
+        "n|idx|public.vacancy_skills_skill_id_index",
+        "e|idx|public.vacancy_skills_skill_id_index",
+        "n|rel|public.vacancy_skills_skill_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.vacancy_skills",
+        "n|sch|public",
+        "n|col|public.vacancy_skills.skill_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "occupations"
+      ],
+      "writes": [
+        "s|fk|public.occupations.occupations_parent_id_occupations_id_fkey",
+        "n|fk|public.occupations.occupations_parent_id_occupations_id_fkey",
+        "e|fk|public.occupations.occupations_parent_id_occupations_id_fkey",
+        "n|con|public.occupations.occupations_parent_id_occupations_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.occupations",
+        "n|sch|public",
+        "n|tbl|public.occupations",
+        "n|sch|public",
+        "n|col|public.occupations.parent_id",
+        "n|col|public.occupations.id",
+        "e|uniqueness|public.occupations.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "vacancies"
+      ],
+      "writes": [
+        "s|fk|public.vacancies.vacancies_occupation_id_occupations_id_fkey",
+        "n|fk|public.vacancies.vacancies_occupation_id_occupations_id_fkey",
+        "e|fk|public.vacancies.vacancies_occupation_id_occupations_id_fkey",
+        "n|con|public.vacancies.vacancies_occupation_id_occupations_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.vacancies",
+        "n|sch|public",
+        "n|tbl|public.occupations",
+        "n|sch|public",
+        "n|col|public.vacancies.occupation_id",
+        "n|col|public.occupations.id",
+        "e|uniqueness|public.occupations.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "vacancy_locations"
+      ],
+      "writes": [
+        "s|fk|public.vacancy_locations.vacancy_locations_vacancy_id_vacancies_id_fkey",
+        "n|fk|public.vacancy_locations.vacancy_locations_vacancy_id_vacancies_id_fkey",
+        "e|fk|public.vacancy_locations.vacancy_locations_vacancy_id_vacancies_id_fkey",
+        "n|con|public.vacancy_locations.vacancy_locations_vacancy_id_vacancies_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.vacancy_locations",
+        "n|sch|public",
+        "n|tbl|public.vacancies",
+        "n|sch|public",
+        "n|col|public.vacancy_locations.vacancy_id",
+        "n|col|public.vacancies.id",
+        "e|uniqueness|public.vacancies.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "vacancy_locations"
+      ],
+      "writes": [
+        "s|fk|public.vacancy_locations.vacancy_locations_region_code_geo_regions_code_fkey",
+        "n|fk|public.vacancy_locations.vacancy_locations_region_code_geo_regions_code_fkey",
+        "e|fk|public.vacancy_locations.vacancy_locations_region_code_geo_regions_code_fkey",
+        "n|con|public.vacancy_locations.vacancy_locations_region_code_geo_regions_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.vacancy_locations",
+        "n|sch|public",
+        "n|tbl|public.geo_regions",
+        "n|sch|public",
+        "n|col|public.vacancy_locations.region_code",
+        "n|col|public.geo_regions.code",
+        "e|uniqueness|public.geo_regions.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "vacancy_locations"
+      ],
+      "writes": [
+        "s|fk|public.vacancy_locations.vacancy_locations_country_code_geo_countries_code_fkey",
+        "n|fk|public.vacancy_locations.vacancy_locations_country_code_geo_countries_code_fkey",
+        "e|fk|public.vacancy_locations.vacancy_locations_country_code_geo_countries_code_fkey",
+        "n|con|public.vacancy_locations.vacancy_locations_country_code_geo_countries_code_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.vacancy_locations",
+        "n|sch|public",
+        "n|tbl|public.geo_countries",
+        "n|sch|public",
+        "n|col|public.vacancy_locations.country_code",
+        "n|col|public.geo_countries.code",
+        "e|uniqueness|public.geo_countries.code"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "vacancy_locations"
+      ],
+      "writes": [
+        "s|fk|public.vacancy_locations.vacancy_locations_city_id_country_code_geo_cities_fkey",
+        "n|fk|public.vacancy_locations.vacancy_locations_city_id_country_code_geo_cities_fkey",
+        "e|fk|public.vacancy_locations.vacancy_locations_city_id_country_code_geo_cities_fkey",
+        "n|con|public.vacancy_locations.vacancy_locations_city_id_country_code_geo_cities_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.vacancy_locations",
+        "n|sch|public",
+        "n|tbl|public.geo_cities",
+        "n|sch|public",
+        "n|col|public.vacancy_locations.city_id",
+        "n|col|public.vacancy_locations.country_code",
+        "n|col|public.geo_cities.id",
+        "n|col|public.geo_cities.country_code",
+        "e|uniqueness|public.geo_cities.country_code.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "vacancy_skills"
+      ],
+      "writes": [
+        "s|fk|public.vacancy_skills.vacancy_skills_vacancy_id_vacancies_id_fkey",
+        "n|fk|public.vacancy_skills.vacancy_skills_vacancy_id_vacancies_id_fkey",
+        "e|fk|public.vacancy_skills.vacancy_skills_vacancy_id_vacancies_id_fkey",
+        "n|con|public.vacancy_skills.vacancy_skills_vacancy_id_vacancies_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.vacancy_skills",
+        "n|sch|public",
+        "n|tbl|public.vacancies",
+        "n|sch|public",
+        "n|col|public.vacancy_skills.vacancy_id",
+        "n|col|public.vacancies.id",
+        "e|uniqueness|public.vacancies.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "vacancy_skills"
+      ],
+      "writes": [
+        "s|fk|public.vacancy_skills.vacancy_skills_skill_id_skills_id_fkey",
+        "n|fk|public.vacancy_skills.vacancy_skills_skill_id_skills_id_fkey",
+        "e|fk|public.vacancy_skills.vacancy_skills_skill_id_skills_id_fkey",
+        "n|con|public.vacancy_skills.vacancy_skills_skill_id_skills_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.vacancy_skills",
+        "n|sch|public",
+        "n|tbl|public.skills",
+        "n|sch|public",
+        "n|col|public.vacancy_skills.skill_id",
+        "n|col|public.skills.id",
+        "e|uniqueness|public.skills.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "currency_rates",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "occupations",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "skills",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "vacancy_locations",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "vacancy_skills",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "currency_rates",
+        "name": "date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "currency_rates",
+        "name": "currency",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "currency_rates",
+        "name": "usd_rate",
+        "type": "numeric",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "parent_id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "description",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "archived_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "skills",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "skills",
+        "name": "slug",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "skills",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "position",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "role",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "resolution",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "region_code",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "country_code",
+        "type": "char(2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "city_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "raw",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_skills",
+        "name": "vacancy_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_skills",
+        "name": "position",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_skills",
+        "name": "raw",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_skills",
+        "name": "required",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_skills",
+        "name": "skill_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "occupations_parent_id_index",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "parent_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"parent_id\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_country_code_index",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "country_code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"country_code\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_region_code_index",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "region_code",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"region_code\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_city_id_index",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "city_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"city_id\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_skills",
+        "name": "vacancy_skills_skill_id_index",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "skill_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": "\"skill_id\" IS NOT NULL",
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "occupations_parent_id_occupations_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "parent_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "occupations",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancies",
+        "name": "vacancies_occupation_id_occupations_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "occupation_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "occupations",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_vacancy_id_vacancies_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "vacancy_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "vacancies",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_region_code_geo_regions_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "region_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "geo_regions",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_country_code_geo_countries_code_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "country_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "geo_countries",
+        "columnsTo": [
+          "code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_city_id_country_code_geo_cities_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "city_id",
+          "country_code"
+        ],
+        "schemaTo": "public",
+        "tableTo": "geo_cities",
+        "columnsTo": [
+          "id",
+          "country_code"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_skills",
+        "name": "vacancy_skills_vacancy_id_vacancies_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "vacancy_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "vacancies",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_skills",
+        "name": "vacancy_skills_skill_id_skills_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "skill_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "skills",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "currency_rates",
+        "name": "currency_rates_pkey",
+        "columns": [
+          "date",
+          "currency"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_pkey",
+        "columns": [
+          "vacancy_id",
+          "position"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_skills",
+        "name": "vacancy_skills_pkey",
+        "columns": [
+          "vacancy_id",
+          "position"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "occupations_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "skills",
+        "name": "skills_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "skills",
+        "name": "skills_slug_unique",
+        "nameExplicit": true,
+        "columns": [
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "currency_rates",
+        "name": "currency_rates_currency_check",
+        "value": "\"currency\" ~ '^[A-Z]{3}$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "currency_rates",
+        "name": "currency_rates_usd_rate_check",
+        "value": "\"usd_rate\" > 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "occupations_id_check",
+        "value": "\"id\" ~ '^[a-z][a-z0-9_]*$'",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "occupations",
+        "name": "occupations_single_root_check",
+        "value": "(\"parent_id\" IS NULL) = (\"id\" = 'root')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_role_check",
+        "value": "\"role\" IN ('office', 'hiring')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_resolution_check",
+        "value": "\"resolution\" IN ('resolved', 'partial', 'not_found', 'ambiguous')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_region_exclusive_check",
+        "value": "\"region_code\" IS NULL OR (\"country_code\" IS NULL AND \"city_id\" IS NULL)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_city_country_check",
+        "value": "\"city_id\" IS NULL OR \"country_code\" IS NOT NULL",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_unresolved_check",
+        "value": "(\"resolution\" IN ('not_found', 'ambiguous')) = (num_nonnulls(\"region_code\", \"country_code\", \"city_id\") = 0)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "vacancy_locations",
+        "name": "vacancy_locations_raw_check",
+        "value": "\"raw\" <> ''",
+        "entityType": "checks"
+      }
+    }
+  ]
+}
